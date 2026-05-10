@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy 22nd Birthday, Salma Muliati 💕</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Great+Vibes&family=Montserrat:wght@200;300;400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="extras.css" />
+  </head>
+  <body>
+    <audio id="bgMusic" loop src="Resource/audio/lagu.mp3"></audio>
+    <canvas id="starCanvas"></canvas>
+
+    <div id="loader">
+      <div class="loader-heart">💕</div>
+      <div class="loader-text">Sebentar lagi...</div>
+    </div>
+
+    <button id="musicBtn" title="Play / Pause Musik">🎵</button>
+
+    <!-- HERO -->
+    <section id="hero">
+      <p class="hero-subtitle">Dengan sepenuh hati, untuk</p>
+      <!-- === UBAH NAMA DI SINI & di const NAME di extras.js === -->
+      <h1 class="hero-name">Salma Muliati</h1>
+      <p class="hero-age">Selamat Ulang Tahun yang ke-22 Sayang✨</p>
+      <div class="hero-divider"></div>
+      <p class="hero-tagline">
+        Hari ini langit berwarna merah muda, bintang-bintang bernyanyi, dan
+        seluruh semestaku merayakan keberadaanmu.
+      </p>
+      <button id="heartBtn" onclick="burstHearts(event)">Kirim Cinta 💕</button>
+    </section>
+
+    <!-- COUNTDOWN -->
+    <div class="section-wrap">
+      <div id="countdown" class="section-wrap" style="padding: 3rem 2rem">
+        <p class="section-label">⏳ Menghitung Hari Spesialmu</p>
+        <div id="cdDisplay">
+          <div class="countdown-grid">
+            <div class="cd-box">
+              <span class="cd-num" id="cd-days">--</span
+              ><span class="cd-label">Hari</span>
+            </div>
+            <div class="cd-box">
+              <span class="cd-num" id="cd-hours">--</span
+              ><span class="cd-label">Jam</span>
+            </div>
+            <div class="cd-box">
+              <span class="cd-num" id="cd-mins">--</span
+              ><span class="cd-label">Menit</span>
+            </div>
+            <div class="cd-box">
+              <span class="cd-num" id="cd-secs">--</span
+              ><span class="cd-label">Detik</span>
+            </div>
+          </div>
+        </div>
+        <div id="cdBirthday" style="display: none; padding-top: 1rem">
+          <div class="birthday-msg">🎂 Selamat Ulang Tahun, Bebe! 🎂</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GALLERY — ganti src foto di sini -->
+    <section id="gallery">
+      <h2 class="gallery-section-title">Kenangan Kita</h2>
+      <div class="gold-line"></div>
+      <div class="gallery-frame">
+        <div class="gallery-slide active">
+          <img
+            src="Resource/image/pertama.jpeg"
+            style="
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              position: absolute;
+              inset: 0;
+            "
+            alt="Foto 1"
+          />
+        </div>
+        <div class="gallery-slide">
+          <img
+            src="Resource/image/kedua.jpeg"
+            style="
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              position: absolute;
+              inset: 0;
+            "
+            alt="Foto 2"
+          />
+        </div>
+        <div class="gallery-slide">
+          <img
+            src="Resource/image/ketiga.jpeg"
+            style="
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              position: absolute;
+              inset: 0;
+            "
+            alt="Foto 3"
+          />
+        </div>
+        <div class="gallery-slide">
+          <img
+            src="Resource/image/empat.jpeg"
+            style="
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              position: absolute;
+              inset: 0;
+            "
+            alt="Foto 4"
+          />
+        </div>
+        <div class="gallery-slide">
+          <img
+            src="Resource/image/lima.jpeg"
+            style="
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              position: absolute;
+              inset: 0;
+            "
+            alt="Foto 5"
+          />
+        </div>
+      </div>
+      <div class="gallery-arrows">
+        <button class="gallery-arrow" onclick="changeSlide(-1)">←</button>
+        <button class="gallery-arrow" onclick="changeSlide(1)">→</button>
+      </div>
+      <div class="gallery-nav" id="galleryNav"></div>
+    </section>
+
+    <!-- ============================================================
+     FLIP BOOK SECTION — Buku Khusus Salma Muliati
+     ============================================================ -->
+
+    <section id="flipbook-section">
+      <h2 class="section-title">Sayangg</h2>
+      <div class="gold-line"></div>
+      <p class="flipbook-hint">Balik halaman untuk melihat my MBG 🌸</p>
+
+      <div class="flipbook-wrap">
+        <button class="fb-nav fb-prev" onclick="flipPrev()">&#8249;</button>
+
+        <div class="flipbook" id="flipbook">
+          <!-- COVER -->
+          <div class="fb-page fb-cover">
+            <div class="fb-front">
+              <div class="fb-cover-inner">
+                <div class="fb-cover-deco">🌸</div>
+                <div class="fb-cover-title">Salma</div>
+                <div class="fb-cover-sub">Muliati</div>
+                <div class="fb-cover-years">22 Tahun yang Indah</div>
+                <div class="fb-cover-deco2">💕</div>
+              </div>
+            </div>
+            <div class="fb-back fb-back-cover"></div>
+          </div>
+
+          <!-- HALAMAN 1 -->
+          <div class="fb-page">
+            <div class="fb-front">
+              <img src="Resource/image/b1.jpeg" class="fb-photo" alt="Salma" />
+              <div class="fb-caption">Kamu yang selalu membuatku kagum ✨</div>
+            </div>
+            <div class="fb-back fb-back-plain"></div>
+          </div>
+
+          <!-- HALAMAN 2 -->
+          <div class="fb-page">
+            <div class="fb-front">
+              <img src="Resource/image/b2.jpeg" class="fb-photo" alt="Salma" />
+              <div class="fb-caption">Senyummu adalah favoritku 🌸</div>
+            </div>
+            <div class="fb-back fb-back-plain"></div>
+          </div>
+
+          <!-- HALAMAN 3 -->
+          <div class="fb-page">
+            <div class="fb-front">
+              <img src="Resource/image/b3.jpeg" class="fb-photo" alt="Salma" />
+              <div class="fb-caption">Cantik di setiap momen 💫</div>
+            </div>
+            <div class="fb-back fb-back-plain"></div>
+          </div>
+
+          <!-- HALAMAN 4 -->
+          <div class="fb-page">
+            <div class="fb-front">
+              <img src="Resource/image/b4.jpeg" class="fb-photo" alt="Salma" />
+              <div class="fb-caption">Kamu cahaya di hariku 🌷</div>
+            </div>
+            <div class="fb-back fb-back-plain"></div>
+          </div>
+
+          <!-- HALAMAN 5 -->
+          <div class="fb-page">
+            <div class="fb-front">
+              <img src="Resource/image/b5.jpeg" class="fb-photo" alt="Salma" />
+              <div class="fb-caption">Tidak ada yang seindah kamu 💖</div>
+            </div>
+            <div class="fb-back fb-back-plain"></div>
+          </div>
+
+          <!-- HALAMAN 6 -->
+          <div class="fb-page">
+            <div class="fb-front">
+              <img src="Resource/image/b6.jpeg" class="fb-photo" alt="Salma" />
+              <div class="fb-caption">Aku beruntung mengenalmu 🌹</div>
+            </div>
+            <div class="fb-back fb-back-plain"></div>
+          </div>
+
+          <!-- HALAMAN 7 -->
+          <div class="fb-page">
+            <div class="fb-front">
+              <img src="Resource/image/b7.jpeg" class="fb-photo" alt="Salma" />
+              <div class="fb-caption">
+                Setiap ekspresimu membuatku jatuh cinta 💓
+              </div>
+            </div>
+            <div class="fb-back fb-back-plain"></div>
+          </div>
+
+          <!-- HALAMAN 8 -->
+          <div class="fb-page">
+            <div class="fb-front">
+              <img src="Resource/image/b8.jpeg" class="fb-photo" alt="Salma" />
+              <div class="fb-caption">
+                Kamu terlalu indah untuk kata-kata 🥀
+              </div>
+            </div>
+            <div class="fb-back fb-back-plain"></div>
+          </div>
+
+          <!-- HALAMAN 9 -->
+          <div class="fb-page">
+            <div class="fb-front">
+              <img src="Resource/image/b9.jpeg" class="fb-photo" alt="Salma" />
+              <div class="fb-caption">
+                Wajahmu, rumah yang selalu kurindukan 🏡
+              </div>
+            </div>
+            <div class="fb-back fb-back-plain"></div>
+          </div>
+
+          <!-- HALAMAN 10 -->
+          <div class="fb-page">
+            <div class="fb-front">
+              <img src="Resource/image/b10.jpeg" class="fb-photo" alt="Salma" />
+              <div class="fb-caption">Happy Birthday ke-22, Bebe 🎂💕</div>
+            </div>
+            <div class="fb-back fb-back-plain"></div>
+          </div>
+
+          <!-- PENUTUP -->
+          <div class="fb-page">
+            <div class="fb-front fb-back-last">
+              <div class="fb-last-inner">
+                <div style="font-size: 2rem">💕</div>
+                <p>
+                  Setiap fotomu menyimpan<br />satu alasan mengapa<br />aku
+                  jatuh cinta padamu<br />lagi dan lagi.
+                </p>
+                <div
+                  style="
+                    font-size: 0.6rem;
+                    letter-spacing: 0.25em;
+                    color: rgba(212, 168, 83, 0.7);
+                    text-transform: uppercase;
+                    margin-top: 0.8rem;
+                  "
+                >
+                  Selamat Ulang Tahun ke-22
+                </div>
+                <div style="font-size: 1.3rem; margin-top: 0.6rem">🌸</div>
+              </div>
+            </div>
+            <div class="fb-back fb-back-cover"></div>
+          </div>
+        </div>
+        <!-- /flipbook -->
+
+        <button class="fb-nav fb-next" onclick="flipNext()">&#8250;</button>
+      </div>
+
+      <!-- Dot indicator -->
+      <div class="fb-indicator">
+        <div id="fb-dots"></div>
+      </div>
+    </section>
+
+    <!-- LOVE MESSAGE — ubah teks kutipan di sini -->
+    <section id="love-section">
+      <h2 class="section-title">Untuk Bebe-ku</h2>
+      <div class="gold-line"></div>
+      <p class="love-quote">
+        Bebe, ada hari-hari di mana aku menatapmu dan bertanya-tanya,<br />
+        bagaimana satu orang bisa membawa begitu banyak cahaya<br />
+        ke dalam hidup seseorang sekaligus.
+      </p>
+      <p class="love-quote">
+        Di hari ulang tahunmu yang ke-22 ini,<br />
+        aku ingin kamu tahu bahwa setiap detik bersamamu<br />
+        adalah hadiah yang paling berharga yang pernah kumiliki.
+      </p>
+      <div class="love-years">
+        ✨ &nbsp; 4 Tahun Bersama — dan aku jatuh cinta lagi setiap harinya
+        &nbsp; ✨
+      </div>
+      <p class="love-quote">
+        Kamu bukan hanya pacarku, Bebe —<br />
+        kamu adalah rumah yang selalu kurindukan,<br />
+        tawa yang membuatku kuat,<br />
+        dan alasan mengapa aku percaya bahwa hidup itu indah.
+      </p>
+    </section>
+
+    <!-- ENVELOPE -->
+    <section id="letter-section">
+      <h2 class="section-title">Ada Surat Untukmu</h2>
+      <div class="gold-line"></div>
+      <p
+        style="
+          color: rgba(255, 245, 248, 0.5);
+          font-size: 0.85rem;
+          letter-spacing: 0.05em;
+        "
+      >
+        Klik amplop untuk membukanya 💌
+      </p>
+      <div class="envelope-wrap">
+        <div class="envelope" id="envelope" onclick="openLetter()">
+          <div class="env-body">
+            <div class="env-flap"></div>
+            <div class="env-heart">💌</div>
+          </div>
+        </div>
+        <p class="env-hint">Ketuk untuk membuka</p>
+      </div>
+    </section>
+
+    <!-- LETTER MODAL — ubah isi surat di sini -->
+    <div id="letterModal" onclick="closeLetter(event)">
+      <div class="letter-paper" onclick="event.stopPropagation()">
+        <button class="letter-close-btn" onclick="closeLetter()">✕</button>
+        <div class="letter-dear">Untuk Salma Muliati,</div>
+        <div class="letter-body">
+          <p>Bebe yang paling aku sayangi,</p>
+          <br />
+          <p>
+            Hari ini kamu berulang tahun yang ke-22. Dan aku, seperti biasa,
+            tidak tahu harus mulai dari mana untuk mengungkapkan betapa
+            bersyukurnya aku bisa ada di sisimu.
+          </p>
+          <br />
+          <p>
+            4 tahun bukan waktu yang singkat. Tapi bersamamu, rasanya seperti
+            semua waktu yang ada di dunia pun tidak akan pernah cukup.
+          </p>
+          <br />
+          <p>
+            Kamu adalah perempuan yang paling kuat dan paling lembut yang pernah
+            kukenal. Kamu punya cara untuk membuat segalanya terasa lebih baik —
+            hanya dengan hadir, hanya dengan senyummu, hanya dengan menjadi
+            dirimu sendiri.
+          </p>
+          <br />
+          <p>
+            Di hari ulang tahunmu ini, aku berharap semesta memberikanmu semua
+            yang pantas kamu dapatkan: kebahagiaan yang tulus, mimpi-mimpi yang
+            menjadi nyata, dan ketenangan yang selama ini kamu berikan kepada
+            orang-orang di sekitarmu.
+          </p>
+          <br />
+          <p>
+            Selamat ulang tahun, Bebe. Terima kasih sudah memilihku, menemani
+            hari-hariku, dan menjadi cahaya di setiap malamku.
+          </p>
+          <br />
+          <p>Aku mencintaimu — kemarin, hari ini, dan selamanya. 💕</p>
+        </div>
+        <div class="letter-sign">Dengan cinta, Kamu Tahu Siapa 🌹</div>
+      </div>
+    </div>
+
+    <!-- TIMELINE — ubah kenangan di sini -->
+    <section class="section-wrap">
+      <h2 class="section-title">Perjalanan Kita</h2>
+      <div class="gold-line"></div>
+      <div id="timeline">
+        <div class="timeline-line"></div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-emoji">🌸</div>
+            <div class="tl-year">9 Tahun Lalu</div>
+            <div class="tl-title">Pertama Kali Bertemu</div>
+            <div class="tl-desc">
+              Dari awal smp kita bertemu aku selalu suka sama kamu
+            </div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-emoji">💌</div>
+            <div class="tl-year">Awal Kita</div>
+            <div class="tl-title">Jatuh Cinta</div>
+            <div class="tl-desc">
+              Pelan-pelan, saat kelas 12 tanpa kita sadari, kita mulai menjadi
+              bagian terpenting satu sama lain.
+            </div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-emoji">🌟</div>
+            <div class="tl-year">Kenangan Indah</div>
+            <div class="tl-title">Momen Pertama Bersama</div>
+            <div class="tl-desc">
+              Setiap perjalanan dan tawa yang kita lalui menjadi kenangan yang
+              tak akan pernah kulupakan.
+            </div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-emoji">🔥</div>
+            <div class="tl-year">Melewati Badai</div>
+            <div class="tl-title">Kuat Bersama</div>
+            <div class="tl-desc">
+              Ada hari-hari yang tidak mudah, tapi kita selalu menemukan jalan
+              kembali ke satu sama lain.
+            </div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-emoji">💕</div>
+            <div class="tl-year">Hari Ini</div>
+            <div class="tl-title">Ulang Tahun ke-22</div>
+            <div class="tl-desc">
+              Dan hari ini, aku merayakan kamu — seluruhnya, sepenuhnya,
+              selamanya.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SURPRISE -->
+    <div class="section-wrap">
+      <h2 class="section-title">Satu Kejutan Lagi</h2>
+      <div class="gold-line"></div>
+      <p style="color: rgba(255, 245, 248, 0.5); font-size: 0.85rem">
+        Tekan tombol di bawah untuk kejutan ✨
+      </p>
+      <button id="surpriseBtn" onclick="triggerSurprise()">
+        🎉 Buka Kejutan!
+      </button>
+    </div>
+
+    <!-- FOOTER -->
+    <footer id="footer">
+      <div class="footer-name">Happy Birthday, Bebe</div>
+      <p class="footer-msg">
+        22 tahun kamu hadir di dunia ini —<br />
+        dan dunia menjadi lebih indah karenamu.<br />
+        Semoga tahun ini membawamu kebahagiaan yang tak terhingga.
+      </p>
+      <div class="footer-hearts">💕 💛 💕</div>
+      <p
+        style="
+          margin-top: 3rem;
+          font-size: 0.7rem;
+          letter-spacing: 0.2em;
+          color: rgba(255, 245, 248, 0.2);
+          text-transform: uppercase;
+        "
+      >
+        Dibuat dengan cinta &amp; sepenuh hati ✨
+      </p>
+    </footer>
+
+    <div id="confetti-container"></div>
+
+    <!-- POPUP HARI H -->
+    <div id="birthdayModal" class="modal-overlay">
+      <div class="modal-content">
+        <button class="modal-close" onclick="closeBirthdayModal()">✕</button>
+        <!-- === UBAH PESAN POPUP DI SINI === -->
+        <h2 class="modal-title">Happy Birthday Sayangku! 🎉</h2>
+        <p class="modal-text">
+          Selamat ulang tahun yang ke-22, Bebe. Semoga panjang umur, sehat
+          selalu, dan semua doamu terkabul. Aku sayang kamu! 💕
+        </p>
+      </div>
+    </div>
+
+    <!-- script.js harus duluan karena extras.js memanggil fungsi dari sana -->
+    <script src="script.js"></script>
+    <script src="extras.js"></script>
+  </body>
+</html>
